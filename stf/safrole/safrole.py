@@ -79,6 +79,6 @@ class SafroleTestVector(StfTestVector):
         2: "bad_ticket_order",
         3: "bad_ticket_proof",
         4: "bad_ticket_attempt",
-        5: "reserved",
+        5: "useless_ticket",
         6: "duplicate_ticket"
     }
