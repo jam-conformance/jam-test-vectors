@@ -4,21 +4,27 @@
         "auths": [
             {
                 "core": 0,
-                "auth_hash": "0x6e5a8022245372442d242129b103c820335ebcaf23d3f3eae0c0a5d3b87dfb9f"
+                "auth_hash": "0xb6abd7a763ad270047eccf4880b0eacf1c6c9c7b13a7dd790cb1c7c5e3109329"
             }
         ]
     },
     "pre_state": {
         "auth_pools": [
             [
-                "0x49ca136c866d05c4c1dac1fff68c71ae0493b883ecaa30e1f8d2120980ac1119",
-                "0x6e5a8022245372442d242129b103c820335ebcaf23d3f3eae0c0a5d3b87dfb9f",
-                "0x4a4a42458042797f89b116933ca3161c796949320c88c1ece721ac53932e02ca",
-                "0x6e5a8022245372442d242129b103c820335ebcaf23d3f3eae0c0a5d3b87dfb9f"
+                "0x3eecbf41e133a26164d1e4d78209a737271ecd8bdf34224c9fdd1d19a899f371",
+                "0xb6abd7a763ad270047eccf4880b0eacf1c6c9c7b13a7dd790cb1c7c5e3109329",
+                "0xbaad1dabb3924547dca326060a02962abb07d0c6267bda47dcdcd8ecd6540f80",
+                "0xb6abd7a763ad270047eccf4880b0eacf1c6c9c7b13a7dd790cb1c7c5e3109329"
             ],
             [
-                "0x982f2974efb2c5064b45c15269960548814cb5f1e1fe18086e260025b32434ec",
-                "0x57244028353d9d0a05691453d6d89c43fbe531c169105c4999ca2e0b1a57ab0a"
+                "0x8ce66bcc0346b2f6412cfc8f73bf09b0db20dd8dcbcc56f071fd0e928e262a58",
+                "0x80ef7d0d68dbb394fd88377a5ac18cb9d53cc2967b4aaf4377dce943aeb430dd",
+                "0x510d81163905af37b7d9b9d1b6030ac26e623946e941082ed55fc53be023a8c0",
+                "0xfae1d6795ca39fb1e8cdf08711da385f7038947e71e12d8415524b861dd58b77",
+                "0xe38b17e880ca0961b88c1f34b3755494aec7245ce60e45294542afaa50c74e6f",
+                "0x678db0eeb08c934b1b4589a25a227b7a69cc0c265a933e3156b115533a219c8a",
+                "0xaf598f55bba7e091ef9d4907a220618986ca2080c2afc7507fb01a921ea2ecf1",
+                "0x73ccab71822917abbe4b3445e700efe2084a46294c4423d39bef140f88666644"
             ]
         ],
         "auth_queues": [
@@ -192,14 +198,19 @@
     "post_state": {
         "auth_pools": [
             [
-                "0x49ca136c866d05c4c1dac1fff68c71ae0493b883ecaa30e1f8d2120980ac1119",
-                "0x4a4a42458042797f89b116933ca3161c796949320c88c1ece721ac53932e02ca",
-                "0x6e5a8022245372442d242129b103c820335ebcaf23d3f3eae0c0a5d3b87dfb9f",
+                "0x3eecbf41e133a26164d1e4d78209a737271ecd8bdf34224c9fdd1d19a899f371",
+                "0xbaad1dabb3924547dca326060a02962abb07d0c6267bda47dcdcd8ecd6540f80",
+                "0xb6abd7a763ad270047eccf4880b0eacf1c6c9c7b13a7dd790cb1c7c5e3109329",
                 "0xf9e951779b2bc1756174c03eb9e7903759c41f28b3473d33ab41458e82402798"
             ],
             [
-                "0x982f2974efb2c5064b45c15269960548814cb5f1e1fe18086e260025b32434ec",
-                "0x57244028353d9d0a05691453d6d89c43fbe531c169105c4999ca2e0b1a57ab0a",
+                "0x80ef7d0d68dbb394fd88377a5ac18cb9d53cc2967b4aaf4377dce943aeb430dd",
+                "0x510d81163905af37b7d9b9d1b6030ac26e623946e941082ed55fc53be023a8c0",
+                "0xfae1d6795ca39fb1e8cdf08711da385f7038947e71e12d8415524b861dd58b77",
+                "0xe38b17e880ca0961b88c1f34b3755494aec7245ce60e45294542afaa50c74e6f",
+                "0x678db0eeb08c934b1b4589a25a227b7a69cc0c265a933e3156b115533a219c8a",
+                "0xaf598f55bba7e091ef9d4907a220618986ca2080c2afc7507fb01a921ea2ecf1",
+                "0x73ccab71822917abbe4b3445e700efe2084a46294c4423d39bef140f88666644",
                 "0xc87445f68f595d64e0a95d4e12c546fde2e57f5ee1fb06058aa6440cca12b4db"
             ]
         ],
