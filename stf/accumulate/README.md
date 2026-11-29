@@ -151,6 +151,9 @@ storage, together with the gas it consumed.
 - [transfer_to_service_ejected_by_sender_eject_first-1](./tiny/transfer_to_service_ejected_by_sender_eject_first-1.json) 🟢
   - One invocation calls `eject` on a zombie service and then `transfer` to it. The
     `transfer` returns `WHO`. Nothing is burned.
+- [eject_of_live_service_keeps_its_code_request-1](./tiny/eject_of_live_service_keeps_its_code_request-1.json) 🟢
+  - The supervisor calls `eject` on a live service, which still holds its code request.
+    Rejected: the service and its code request do not change.
 - [recreate_ejected_service-1](./tiny/recreate_ejected_service-1.json) 🟢
   - The registrar ejects a zombie service which it supervises, and creates its id again with
     `new`, in one invocation. Both host calls succeed. The new account reaches the state with
@@ -212,10 +215,13 @@ storage, together with the gas it consumed.
 - [assign_from_non_assigner-3](./tiny/assign_from_non_assigner-3.json) 🟢
   - `assign` host call from the assigner, which hands the core over to another service.
 - [bless_from_non_manager-1](./tiny/bless_from_non_manager-1.json) 🟢
-  - `bless` host call from the designator, which is not the manager. Accepted, where
-    GP 0.8.0 answers `HUH` (see the CHANGELOG deviations). The designate role is handed
-    over to another service. The always-accumulate entry passed by the call is ignored.
+  - `bless` host call from the designator, which is not the manager. It hands the designate
+    role over to another service and also adds an always-accumulate entry, which only the
+    manager may change. Rejected with `HUH`: the privileges do not change.
 - [bless_from_non_manager-2](./tiny/bless_from_non_manager-2.json) 🟢
+  - The designator hands the designate role over to another service, and passes the
+    current values of the other fields. Accepted.
+- [bless_from_non_manager-3](./tiny/bless_from_non_manager-3.json) 🟢
   - The manager and the designator both change the designator in the same round.
     The manager choice wins.
 - [upgrade_service-1](./tiny/upgrade_service-1.json) 🟢

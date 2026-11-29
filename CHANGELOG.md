@@ -42,6 +42,10 @@
   host call at index 29. A service which is ejected and created again in one
   invocation keeps the new account (`recreate_ejected_service*`).
   (GP [#539](https://github.com/gavofyork/graypaper/pull/539))
+* The `bless` host call keeps the current value of a field which is 2^64-1,
+  and of an assigner entry which is 2^32-1. A service which is not the
+  manager may change only the roles that it holds, or the call returns `HUH`.
+  (GP [#558](https://github.com/gavofyork/graypaper/pull/558))
 
 ## [0.8.0] - 10-09-2026
 
