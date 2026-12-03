@@ -1,3 +1,52 @@
+## [0.8.1] - Unreleased
+
+### Changed
+
+* Safrole: the keys of an offender in the pending validator set are replaced
+  by the null key, in `gamma_k` and in the epoch mark. Its Ed25519 part is
+  `0x02` followed by zeros, which is not a curve point.
+  (GP [#543](https://github.com/gavofyork/graypaper/pull/543))
+* New `compile` host call at index 9. The host calls from `machine` to
+  `provide` move up by one index.
+  (GP [#530](https://github.com/gavofyork/graypaper/pull/530))
+* Preimage lengths are bounded by `N_P` (below 2^32-2) instead of `N_L`.
+  The preimage host calls and `new` return `HUH` outside this bound.
+  (GP [#542](https://github.com/gavofyork/graypaper/pull/542))
+* Bandersnatch VRF specification draft 35 (`ark-vrf` 0.6.0) instead of
+  draft 29. The Bandersnatch keys of the trivial validators change, and so
+  do the ring commitments, the padding point, the ticket signatures and the
+  ticket ids. All STF vectors with Bandersnatch keys change, and so do the
+  epoch mark keys of the codec `header_0` and `block` vectors.
+  (GP [#550](https://github.com/gavofyork/graypaper/pull/550))
+* Each field of `ValidatorActivityRecord` (`vals-curr-stats`,
+  `vals-last-stats`) is encoded as a variable-length natural instead of
+  4 fixed octets. `pre-images-size` is `U64`. All statistics vectors change.
+  (GP [#564](https://github.com/gavofyork/graypaper/pull/564))
+* `AvailAssurance` does not contain the `anchor`. The signature binds the
+  assurance to the parent hash. The assurances `ErrorCode` does not contain
+  `bad-attestation-parent`: an assurance signed for another parent gives
+  `bad-signature`. The other codes move down by one, so they start from 0.
+  (GP [#562](https://github.com/gavofyork/graypaper/pull/562))
+* `PreimagesExtrinsic` holds at most 256 items (`max-preimages-count`), with
+  at most 2^25 octets of preimage data in total. New preimages `ErrorCode`
+  `preimages-too-big` (2) for the data limit. New preimages vector
+  `preimages_max_count-1` with 256 items. No vector exceeds the data limit.
+  (GP [#567](https://github.com/gavofyork/graypaper/pull/567))
+* Gas limits for 4.7 GHz reference hardware: `G_A` = 47,000,000,
+  `G_I` = 235,000,000, `G_R` = 23,500,000,000 and `G_T` = 16,450,000,000.
+  The tiny values do not change.
+  (GP [#587](https://github.com/gavofyork/graypaper/pull/587))
+* Junior services: `ServiceInfo` carries `supervisor` and
+  `supervisor-creation-slot` after `code-hash`, and `supervisor-balance`
+  after `balance`. All accumulate and reports vectors change. New `supervisor`
+  host call at index 29. A service which is ejected and created again in one
+  invocation keeps the new account (`recreate_ejected_service*`).
+  (GP [#539](https://github.com/gavofyork/graypaper/pull/539))
+* The `bless` host call keeps the current value of a field which is 2^64-1,
+  and of an assigner entry which is 2^32-1. A service which is not the
+  manager may change only the roles that it holds, or the call returns `HUH`.
+  (GP [#558](https://github.com/gavofyork/graypaper/pull/558))
+
 ## [0.8.0] - 10-09-2026
 
 ### Changed
