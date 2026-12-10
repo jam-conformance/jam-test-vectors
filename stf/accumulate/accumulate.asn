@@ -79,11 +79,15 @@ Input ::= SEQUENCE {
     reports SEQUENCE OF WorkReport
 }
 
+ErrorCode ::= ENUMERATED {
+    duplicate-new-service-index (0)
+}
+
 Output ::= CHOICE {
     -- Accumulated reports keccak Merkle root
     ok OpaqueHash,
     -- Error
-    err NULL
+    err ErrorCode
 }
 
 TestCase ::= SEQUENCE {

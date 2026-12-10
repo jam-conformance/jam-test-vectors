@@ -45,7 +45,7 @@ is not defined by the GP and is charged as an unknown host call: **1000** gas.
 
 ## Tiny Vectors
 
-All the vectors are successful transitions. A host call which is rejected (e.g. with
+All the vectors are successful transitions, except where marked 🔴. A host call which is rejected (e.g. with
 `HUH` or `WHO`) does not fail the STF: the outcome is recorded by the service in its
 storage, together with the gas it consumed.
 
@@ -237,6 +237,9 @@ storage, together with the gas it consumed.
 - [create_service-1](./tiny/create_service-1.json) 🟢
   - `new` host call from the registrar with a requested id. The endowment is delivered as a
     deferred transfer to the new service, whose code is not available.
+- [duplicate_new_service_index-1](./tiny/duplicate_new_service_index-1.json) 🔴
+  - Two services in the same round each call `new` and get the same new service index.
+  - The block is invalid (GP 0.8.1, note after 12.22).
 - [same_code_different_services-1](./tiny/same_code_different_services-1.json) 🟢
   - Two reports for two services which share the same code hash.
   - The second service doesn't hold the code preimage. Its item is consumed without
