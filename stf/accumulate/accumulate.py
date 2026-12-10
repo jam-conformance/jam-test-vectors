@@ -86,3 +86,6 @@ class AccumulateTestVector(StfTestVector):
     state_class = 'AccumulateState'
     input_class = 'AccumulateInput'
     output_class = 'AccumulateOutput'
+    errno_map = {
+        0: "duplicate_new_service_index",
+    }
